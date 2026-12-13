@@ -6,7 +6,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 public class CartPage extends BasePage {
     public CartPage(WebDriver driver) { super(driver); }
     public List<String> products() {
-        title();
+        wait.until(ExpectedConditions.textToBe(By.cssSelector("[data-test='title']"), "Your Cart"));
         return driver.findElements(By.cssSelector("[data-test='inventory-item-name']")).stream().map(e -> e.getText()).toList();
     }
     public void remove(String product) {
