@@ -53,4 +53,4 @@ Total time: 52.880 s
 - [İlk çalışma günlüğü](sonuclar/mvn-test-ilk-deneme.log)
 - [Rapor ekran görüntüsü](img/cucumber-rapor.png)
 
-CI yapılandırıldı; GitHub reposu henüz oluşturulmadığı için uzaktaki pipeline sonucu yoktur. Bu rapor yerel çalışmayı kanıtlar. Repo URL'si ve öğrenci bilgileri ana rapora kullanıcıdan alınarak eklenecek.
+CI yapılandırıldı; GitHub reposu henüz oluşturulmadığı için uzaktaki pipeline sonucu yoktur. Bu rapor yerel çalışmayı kanıtlar. Öğrenci: Ahmet Nurullah Erkan, 24010903052. Repo URL'si yayım sonrası eklenecek.
