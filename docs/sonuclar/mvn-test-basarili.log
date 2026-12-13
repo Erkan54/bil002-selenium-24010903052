@@ -1,0 +1,183 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< tr.edu.sakarya.bil002:selenium-ui >------------------
+[INFO] Building selenium-ui 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ selenium-ui ---
+[INFO] skip non existing resourceDirectory C:\projeler\bil002\selenium-ui\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ selenium-ui ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ selenium-ui ---
+[INFO] Copying 4 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ selenium-ui ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 8 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ selenium-ui ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+mvn.cmd : Ara 13, 2026 10:53:41 �� org.junit.platform.launcher.core.DiscoveryIssueNotifier logIssues
+At line:2 char:106
++ ... $env:Path"; & 'C:\Users\ahmet\Downloads\apache-maven-3.9.11-bin\apach ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Ara 13, 2026 10...ifier logIssues:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: TestEngine with ID 'junit-platform-suite' encountered a non-critical issue during test discovery:
+
+(1) [WARNING] [cucumber] The classpath resource selector 'features' should not be used to select features in a package.
+ Use the package selector with 'features' instead (via @Suite tr.edu.sakarya.bil002.ui.runner.CucumberTestRunner).
+[INFO] Running tr.edu.sakarya.bil002.ui.runner.CucumberTestRunner
+
+Scenario: Standard customer reaches the catalogue                 # classpath:features/giris.feature:2
+  ✔ Given the demo login page is open                             # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.open()
+  ✔ When I log in as "standard_user" with password "secret_sauce" # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.credentials(java.lang.String,java.lang.String)
+  ✔ Then the product catalogue is displayed                       # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.catalogue()
+
+        Embedding Standard customer reaches the catalogue [image/png 289080 bytes]
+
+
+Scenario Outline: Invalid credentials explain the reason for rejection    # classpath:features/giris.feature:13
+  ✔ Given the demo login page is open                                     # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.open()
+  ✔ When I log in as "locked_out_user" with password "secret_sauce"       # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.credentials(java.lang.String,java.lang.String)
+  ✔ Then the login error contains "Sorry, this user has been locked out." # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.loginError(java.lang.String)
+
+        Embedding Invalid credentials explain the reason for rejection [image/png 31776 bytes]
+
+
+Scenario Outline: Invalid credentials explain the reason for rejection # classpath:features/giris.feature:14
+  ✔ Given the demo login page is open                                  # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.open()
+  ✔ When I log in as "standard_user" with password "incorrect"         # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.credentials(java.lang.String,java.lang.String)
+  ✔ Then the login error contains "Username and password do not match" # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.loginError(java.lang.String)
+
+        Embedding Invalid credentials explain the reason for rejection [image/png 32802 bytes]
+
+
+Scenario Outline: Invalid credentials explain the reason for rejection # classpath:features/giris.feature:15
+  ✔ Given the demo login page is open                                  # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.open()
+  ✔ When I log in as "" with password "secret_sauce"                   # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.credentials(java.lang.String,java.lang.String)
+  ✔ Then the login error contains "Username is required"               # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.loginError(java.lang.String)
+
+        Embedding Invalid credentials explain the reason for rejection [image/png 8793 bytes]
+
+
+Scenario Outline: Invalid credentials explain the reason for rejection # classpath:features/giris.feature:16
+  ✔ Given the demo login page is open                                  # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.open()
+  ✔ When I log in as "standard_user" with password ""                  # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.credentials(java.lang.String,java.lang.String)
+  ✔ Then the login error contains "Password is required"               # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.loginError(java.lang.String)
+
+        Embedding Invalid credentials explain the reason for rejection [image/png 31998 bytes]
+
+
+Scenario: Logout returns the customer to login  # classpath:features/giris.feature:18
+  ✔ Given I am shopping as a standard demo user # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.shopper()
+  ✔ When I log out                              # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.logout()
+  ✔ Then the login page is displayed            # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.loggedOut()
+
+        Embedding Logout returns the customer to login [image/png 29019 bytes]
+
+
+Scenario: Two product order has a correct subtotal and completes          # classpath:features/odeme.feature:6
+  ✔ Given my basket contains a backpack and a bike light                  # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.twoProducts()
+  ✔ When I begin checkout                                                 # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.begin()
+  ✔ When I provide delivery details "Deniz", "Test", "54050"              # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.delivery(java.lang.String,java.lang.String,java.lang.String)
+  ✔ Then the order subtotal is 39.98 and total includes the displayed tax # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.totals(double)
+  ✔ When I confirm my order                                               # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.confirm()
+  ✔ Then I see the order confirmation                                     # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.confirmation()
+
+        Embedding Two product order has a correct subtotal and completes [image/png 36870 bytes]
+
+
+Scenario Outline: Missing delivery information prevents checkout # classpath:features/odeme.feature:17
+  ✔ Given my basket contains a backpack and a bike light         # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.twoProducts()
+  ✔ When I begin checkout                                        # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.begin()
+  ✔ When I provide delivery details "", "Test", "54050"          # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.delivery(java.lang.String,java.lang.String,java.lang.String)
+  ✔ Then the checkout error contains "First Name is required"    # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.checkoutError(java.lang.String)
+
+        Embedding Missing delivery information prevents checkout [image/png 32490 bytes]
+
+
+Scenario Outline: Missing delivery information prevents checkout # classpath:features/odeme.feature:18
+  ✔ Given my basket contains a backpack and a bike light         # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.twoProducts()
+  ✔ When I begin checkout                                        # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.begin()
+  ✔ When I provide delivery details "Deniz", "", "54050"         # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.delivery(java.lang.String,java.lang.String,java.lang.String)
+  ✔ Then the checkout error contains "Last Name is required"     # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.checkoutError(java.lang.String)
+
+        Embedding Missing delivery information prevents checkout [image/png 32430 bytes]
+
+
+Scenario Outline: Missing delivery information prevents checkout # classpath:features/odeme.feature:19
+  ✔ Given my basket contains a backpack and a bike light         # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.twoProducts()
+  ✔ When I begin checkout                                        # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.begin()
+  ✔ When I provide delivery details "Deniz", "Test", ""          # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.delivery(java.lang.String,java.lang.String,java.lang.String)
+  ✔ Then the checkout error contains "Postal Code is required"   # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.checkoutError(java.lang.String)
+
+        Embedding Missing delivery information prevents checkout [image/png 32829 bytes]
+
+
+Scenario: Cancelling delivery entry preserves both products # classpath:features/odeme.feature:21
+  ✔ Given my basket contains a backpack and a bike light    # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.twoProducts()
+  ✔ When I begin checkout                                   # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.begin()
+  ✔ When I cancel checkout                                  # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.cancel()
+  ✔ Then both selected products remain in my basket         # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.retained()
+
+        Embedding Cancelling delivery entry preserves both products [image/png 57450 bytes]
+
+
+Scenario: A selected fleece is shown in the basket              # classpath:features/sepet.feature:5
+  ✔ Given I am shopping as a standard demo user                 # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.shopper()
+  ✔ When I add "Sauce Labs Fleece Jacket" to my basket          # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.add(java.lang.String)
+  ✔ Then the basket badge shows 1 products                      # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.badge(int)
+  ✔ When I open my basket                                       # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.openCart()
+  ✔ Then the basket contains exactly "Sauce Labs Fleece Jacket" # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.contains(java.lang.String)
+
+        Embedding A selected fleece is shown in the basket [image/png 43986 bytes]
+
+
+Scenario: Removing the last product empties the basket # classpath:features/sepet.feature:11
+  ✔ Given I am shopping as a standard demo user        # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.shopper()
+  ✔ When I add "Sauce Labs Onesie" to my basket        # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.add(java.lang.String)
+  ✔ And I open my basket                               # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.openCart()
+  ✔ And I remove "Sauce Labs Onesie" from my basket    # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.remove(java.lang.String)
+  ✔ Then my basket is empty                            # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.empty()
+
+        Embedding Removing the last product empties the basket [image/png 27804 bytes]
+
+
+Scenario: Increasing price sorting orders the complete catalogue # classpath:features/sepet.feature:17
+  ✔ Given I am shopping as a standard demo user                  # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.shopper()
+  ✔ When I sort products by increasing price                     # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.sort()
+  ✔ Then all product prices are in increasing order              # tr.edu.sakarya.bil002.ui.stepdefs.ShoppingSteps.sorted()
+
+        Embedding Increasing price sorting orders the complete catalogue [image/png 291639 bytes]
+
+Ara 13, 2026 10:54:07 �� org.junit.platform.launcher.core.DiscoveryIssueNotifier logIssues
+WARNING: TestEngine with ID 'cucumber' encountered a non-critical issue during test discovery:
+
+(1) [WARNING] The classpath resource selector 'features' should not be used to select features in a package. Use the pa
+ckage selector with 'features' instead
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 25.35 s -- in tr.edu.sakarya.bil002.ui.runner.CucumberTestRunner
+Ara 13, 2026 10:54:07 �� org.junit.platform.launcher.core.DiscoveryIssueNotifier logIssues
+WARNING: TestEngine with ID 'junit-platform-suite' encountered a non-critical issue during test discovery:
+
+(1) [WARNING] [cucumber] The classpath resource selector 'features' should not be used to select features in a package.
+ Use the package selector with 'features' instead (via @Suite tr.edu.sakarya.bil002.ui.runner.CucumberTestRunner).
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  52.880 s
+[INFO] Finished at: 2026-12-13T10:54:07+03:00
+[INFO] ------------------------------------------------------------------------

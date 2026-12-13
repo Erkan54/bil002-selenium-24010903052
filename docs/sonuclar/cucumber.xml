@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="25.034" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-13T07:53:42.106692600Z">
+<testcase classname="Demo customer access" name="Standard customer reaches the catalogue" time="1.975">
+<system-out><![CDATA[
+Given the demo login page is open...........................................passed
+When I log in as "standard_user" with password "secret_sauce"...............passed
+Then the product catalogue is displayed.....................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Demo customer access" name="Invalid credentials explain the reason for rejection - #1.1" time="1.205">
+<system-out><![CDATA[
+Given the demo login page is open...........................................passed
+When I log in as "locked_out_user" with password "secret_sauce".............passed
+Then the login error contains "Sorry, this user has been locked out.".......passed
+]]></system-out>
+</testcase>
+<testcase classname="Demo customer access" name="Invalid credentials explain the reason for rejection - #1.2" time="1.279">
+<system-out><![CDATA[
+Given the demo login page is open...........................................passed
+When I log in as "standard_user" with password "incorrect"..................passed
+Then the login error contains "Username and password do not match"..........passed
+]]></system-out>
+</testcase>
+<testcase classname="Demo customer access" name="Invalid credentials explain the reason for rejection - #1.3" time="1.254">
+<system-out><![CDATA[
+Given the demo login page is open...........................................passed
+When I log in as "" with password "secret_sauce"............................passed
+Then the login error contains "Username is required"........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Demo customer access" name="Invalid credentials explain the reason for rejection - #1.4" time="1.217">
+<system-out><![CDATA[
+Given the demo login page is open...........................................passed
+When I log in as "standard_user" with password ""...........................passed
+Then the login error contains "Password is required"........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Demo customer access" name="Logout returns the customer to login" time="1.905">
+<system-out><![CDATA[
+Given I am shopping as a standard demo user.................................passed
+When I log out..............................................................passed
+Then the login page is displayed............................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Demo order validation and completion" name="Two product order has a correct subtotal and completes" time="2.498">
+<system-out><![CDATA[
+Given my basket contains a backpack and a bike light........................passed
+When I begin checkout.......................................................passed
+When I provide delivery details "Deniz", "Test", "54050"....................passed
+Then the order subtotal is 39.98 and total includes the displayed tax.......passed
+When I confirm my order.....................................................passed
+Then I see the order confirmation...........................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Demo order validation and completion" name="Missing delivery information prevents checkout - #1.1" time="1.639">
+<system-out><![CDATA[
+Given my basket contains a backpack and a bike light........................passed
+When I begin checkout.......................................................passed
+When I provide delivery details "", "Test", "54050".........................passed
+Then the checkout error contains "First Name is required"...................passed
+]]></system-out>
+</testcase>
+<testcase classname="Demo order validation and completion" name="Missing delivery information prevents checkout - #1.2" time="2.184">
+<system-out><![CDATA[
+Given my basket contains a backpack and a bike light........................passed
+When I begin checkout.......................................................passed
+When I provide delivery details "Deniz", "", "54050"........................passed
+Then the checkout error contains "Last Name is required"....................passed
+]]></system-out>
+</testcase>
+<testcase classname="Demo order validation and completion" name="Missing delivery information prevents checkout - #1.3" time="2.236">
+<system-out><![CDATA[
+Given my basket contains a backpack and a bike light........................passed
+When I begin checkout.......................................................passed
+When I provide delivery details "Deniz", "Test", "".........................passed
+Then the checkout error contains "Postal Code is required"..................passed
+]]></system-out>
+</testcase>
+<testcase classname="Demo order validation and completion" name="Cancelling delivery entry preserves both products" time="2.096">
+<system-out><![CDATA[
+Given my basket contains a backpack and a bike light........................passed
+When I begin checkout.......................................................passed
+When I cancel checkout......................................................passed
+Then both selected products remain in my basket.............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Product selection and basket management" name="A selected fleece is shown in the basket" time="1.835">
+<system-out><![CDATA[
+Given I am shopping as a standard demo user.................................passed
+When I add "Sauce Labs Fleece Jacket" to my basket..........................passed
+Then the basket badge shows 1 products......................................passed
+When I open my basket.......................................................passed
+Then the basket contains exactly "Sauce Labs Fleece Jacket".................passed
+]]></system-out>
+</testcase>
+<testcase classname="Product selection and basket management" name="Removing the last product empties the basket" time="1.853">
+<system-out><![CDATA[
+Given I am shopping as a standard demo user.................................passed
+When I add "Sauce Labs Onesie" to my basket.................................passed
+And I open my basket........................................................passed
+And I remove "Sauce Labs Onesie" from my basket.............................passed
+Then my basket is empty.....................................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Product selection and basket management" name="Increasing price sorting orders the complete catalogue" time="1.671">
+<system-out><![CDATA[
+Given I am shopping as a standard demo user.................................passed
+When I sort products by increasing price....................................passed
+Then all product prices are in increasing order.............................passed
+]]></system-out>
+</testcase>
+</testsuite>
