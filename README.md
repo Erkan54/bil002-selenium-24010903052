@@ -54,8 +54,10 @@ Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
 BUILD SUCCESS
 ```
 
-[Çalışma kanıtları](docs/sonuclar/) ve [Kısım 2 raporu](docs/KISIM2_RAPOR.md) repodadır. CI iş akışı `.github/workflows/ci.yml` içinde hazırlanmıştır. GitHub'a gönderilmediği için GitHub Actions sonucu henüz yoktur.
+[Çalışma kanıtları](docs/sonuclar/) ve [Kısım 2 raporu](docs/KISIM2_RAPOR.md) repodadır. CI iş akışı `.github/workflows/ci.yml` içinde hazırlanmıştır. [GitHub Actions](https://github.com/Erkan54/bil002-selenium-24010903052/actions/workflows/ci.yml) ve [iki kısmı içeren rapor](https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/RAPOR.md).
 
 İlk koşuda sepet geçişindeki eski DOM elemanına erişim `StaleElementReferenceException` verdi. Çözüm olarak sepet URL'si ve `Your Cart` başlığını bekleyen açık bekleme eklendi. Sonraki tam koşu başarılıdır. Cucumber'ın `@SelectClasspathResource("features")` için verdiği tavsiye niteliğindeki uyarı, yönergede istenen koşucu yapısıyla ilgilidir; testlerin çalışmasını engellemez.
 
-Kod ve metinler bu çalışma için Codex yardımıyla üretildi. Yerel commit yazarı `Codex <codex@local.invalid>` olarak açıkça kaydedildi; öğrenci adına sahte kimlik kullanılmadı. Teslimden önce senaryoları ve sonuçları inceleyip sunumda açıklayabilmeniz gerekir.
+18 Aralık 2026 günü temiz bir kopyada Chrome 159 ile yapılan tekrar çalışmasında da 14 senaryo geçti. Selenium, Chrome DevTools için en yakın sürümü (158) seçtiğini bildirdi. Bu senaryolar standart WebDriver işlemleriyle çalışıyor.
+
+Kod ve rapor Codex yardımıyla hazırlandı. Yerel çalışmanın commit yazarı Codex olarak kaydedildi.

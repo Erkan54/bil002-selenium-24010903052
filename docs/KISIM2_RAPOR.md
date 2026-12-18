@@ -53,4 +53,6 @@ Total time: 52.880 s
 - [İlk çalışma günlüğü](sonuclar/mvn-test-ilk-deneme.log)
 - [Rapor ekran görüntüsü](img/cucumber-rapor.png)
 
-CI yapılandırıldı; GitHub reposu henüz oluşturulmadığı için uzaktaki pipeline sonucu yoktur. Bu rapor yerel çalışmayı kanıtlar. Öğrenci: Ahmet Nurullah Erkan, 24010903052. Repo URL'si yayım sonrası eklenecek.
+18 Aralık 2026 tarihinde temiz kopyada Chrome 159 ile tekrarlanan yerel çalışmada da 14 senaryo geçti.
+
+Ahmet Nurullah Erkan · 24010903052 · [Kısım 2 deposu](https://github.com/Erkan54/bil002-selenium-24010903052) · [GitHub Actions](https://github.com/Erkan54/bil002-selenium-24010903052/actions/workflows/ci.yml)
